@@ -1,0 +1,2 @@
+timestamp_local,topic,reliability,history,depth,durability,expected_messages,received_messages,lost_messages,loss_rate_percent,average_latency_ms,communication_rate_hz,throughput_payload_bytes_per_sec,payload_bytes_received,measurement_duration_sec
+2026-11-10T14:28:58,/depth/data,BEST_EFFORT,KEEP_LAST,5,VOLATILE,1000,1000,0,0.000000,0.342766,10.010045,249.190061,24894,99.899651

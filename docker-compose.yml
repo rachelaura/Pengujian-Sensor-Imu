@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  ping360:
+    build: .
+    container_name: ping360_container
+    command: bash -c "source /opt/ros/humble/setup.bash && source /root/ros2_ws/install/setup.bash && ros2 run ping_sensor ping_sensor_node"
+    networks:
+      - dds_network
+
+  gcs:
+    build: .
+    container_name: gcs_container
+    command: >
+     bash -lc '
+     source /opt/ros/humble/setup.bash 
+     source /root/ros2_ws/install/setup.bash
+     ros2 run ping_controller ping_controller_node & 
+     ros2 run qos_benchmark qos_benchmark_node & 
+     wait
+    '
+    networks:
+      - dds_network
+
+networks:
+  dds_network:
+    driver: bridge
